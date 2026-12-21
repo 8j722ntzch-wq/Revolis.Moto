@@ -5,4 +5,11 @@
     Header set Cache-Control "no-cache"
   </FilesMatch>
 </IfModule>
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteCond %{REQUEST_METHOD} =POST
+  RewriteRule ^api/leads\.php$ - [R=503,L]
+  RewriteRule ^(?:index\.html$|\.well-known/acme-challenge/|api/leads\.php$) - [END]
+  RewriteRule ^ index.html [END]
+</IfModule>
 # END REVOLIS CACHE
