@@ -1,9 +1,8 @@
 name: Deploy to hoster.by
 
 on:
-  pull_request:
+  push:
     branches: [master]
-    types: [closed]
 
 permissions:
   contents: read
@@ -14,7 +13,7 @@ concurrency:
 
 jobs:
   deploy:
-    if: github.event.pull_request.merged == true && github.ref == 'refs/heads/master'
+    if: github.ref == 'refs/heads/master'
     environment: production
     runs-on: ubuntu-latest
     timeout-minutes: 30
@@ -22,7 +21,7 @@ jobs:
       - name: Check out release
         uses: actions/checkout@v4
         with:
-          ref: ${{ github.event.pull_request.merge_commit_sha }}
+          ref: ${{ github.sha }}
           persist-credentials: false
 
       - name: Set up Node.js
